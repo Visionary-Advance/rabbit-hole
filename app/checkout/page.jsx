@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { isShopOpen, getShopStatus } from '@/lib/businessHours';
 import SquarePaymentForm from '@/Components/SquarePaymentForm';
 import OrderSummaryDropdown from '@/Components/OrderSummaryDropdown';
@@ -437,6 +438,8 @@ export default function Checkout() {
                   {['10', '15', '20'].map(percent => (
                     <button
                       key={percent}
+                      type="button"
+                      aria-pressed={selectedTip === percent}
                       onClick={() => {
                         setSelectedTip(percent);
                         setCustomTip('');
@@ -453,6 +456,8 @@ export default function Checkout() {
                   ))}
 
                   <button
+                    type="button"
+                    aria-pressed={selectedTip === 'custom'}
                     onClick={() => setSelectedTip('custom')}
                     className={`p-4 rounded-2xl shadow text-center transition-colors ${
                       selectedTip === 'custom' 
@@ -486,6 +491,12 @@ export default function Checkout() {
 
             {/* Payment Processing Section */}
             <div className="bg-secondary rounded-3xl p-6">
+              <p className="text-sm text-black-700 mb-6 text-center">
+                By placing your order, you agree to our{' '}
+                <Link href="/terms" className="underline font-medium">Terms of Service</Link> and{' '}
+                <Link href="/refund-policy" className="underline font-medium">Refund Policy</Link>. See our{' '}
+                <Link href="/privacy" className="underline font-medium">Privacy Policy</Link> for how we handle your information.
+              </p>
               {paymentStatus === 'error' && (
                 <div className="bg-red-100 text-red-700 p-4 rounded-2xl mb-6 border border-red-300">
                   <p className="font-medium">

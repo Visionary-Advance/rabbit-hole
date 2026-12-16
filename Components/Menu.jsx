@@ -190,6 +190,7 @@ export default function Menu({ initialCategory = 'All Tea', categoryKey = 0, ini
             <div className="relative">
               <input
                 type="text"
+                aria-label="Search the menu"
                 placeholder={t('menu.search_placeholder')}
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}

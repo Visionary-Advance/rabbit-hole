@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from "react";
+import Link from "next/link";
 import { useTranslation } from '@/app/i18n/client';
 
 export default function ContactForm({
@@ -84,14 +85,20 @@ export default function ContactForm({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-8">
+      <p className="text-white text-sm">
+        We use your details only to reply to you. See our{" "}
+        <Link href="/privacy" className="underline">Privacy Policy</Link>.
+      </p>
       <div className="space-y-4">
         {/* Name Fields */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <label className="block text-white text-base font-medium">{t('contact.form.first_name')}</label>
+            <label htmlFor="contact-first-name" className="block text-white text-base font-medium">{t('contact.form.first_name')}</label>
             <input
               type="text"
+              id="contact-first-name"
               name="firstName"
+              autoComplete="given-name"
               value={formData.firstName}
               onChange={handleChange}
               placeholder={t('contact.form.first_name_placeholder')}
@@ -100,10 +107,12 @@ export default function ContactForm({
             />
           </div>
           <div className="space-y-2">
-            <label className="block text-white text-base font-medium">{t('contact.form.last_name')}</label>
+            <label htmlFor="contact-last-name" className="block text-white text-base font-medium">{t('contact.form.last_name')}</label>
             <input
               type="text"
+              id="contact-last-name"
               name="lastName"
+              autoComplete="family-name"
               value={formData.lastName}
               onChange={handleChange}
               placeholder={t('contact.form.last_name_placeholder')}
@@ -115,10 +124,12 @@ export default function ContactForm({
 
         {/* Email */}
         <div className="space-y-2">
-          <label className="block text-white text-base font-medium">{t('contact.form.email_label')}</label>
+          <label htmlFor="contact-email" className="block text-white text-base font-medium">{t('contact.form.email_label')}</label>
           <input
             type="email"
-            name="email"
+            id="contact-email"
+              name="email"
+              autoComplete="email"
             value={formData.email}
             onChange={handleChange}
             placeholder={t('contact.form.email_placeholder')}
@@ -129,10 +140,12 @@ export default function ContactForm({
 
         {/* Phone */}
         <div className="space-y-2">
-          <label className="block text-white text-base font-medium">{t('contact.form.phone_label')}</label>
+          <label htmlFor="contact-phone" className="block text-white text-base font-medium">{t('contact.form.phone_label')}</label>
           <input
             type="tel"
-            name="phone"
+            id="contact-phone"
+              name="phone"
+              autoComplete="tel"
             value={formData.phone}
             onChange={handleChange}
             placeholder={t('contact.form.phone_placeholder')}
@@ -142,9 +155,10 @@ export default function ContactForm({
 
         {/* Message */}
         <div className="space-y-2">
-          <label className="block text-white text-base font-medium">{t('contact.form.message_label')}</label>
+          <label htmlFor="contact-message" className="block text-white text-base font-medium">{t('contact.form.message_label')}</label>
           <textarea
-            name="message"
+            id="contact-message"
+              name="message"
             value={formData.message}
             onChange={handleChange}
             placeholder={t('contact.form.message_placeholder')}

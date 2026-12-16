@@ -120,6 +120,7 @@ export default function Contact(){
             {/* Map */}
             <div className="relative rounded-3xl overflow-hidden bg-gray-200 h-96 lg:h-[546px]">
             <iframe
+        title="Map to The Rabbit Hole Tea Bar"
         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d41526.22502070711!2d-123.16675077936897!3d44.042091058677215!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x54c11e46bca78d15%3A0x787f6b638d96e2b!2sThe%20Rabbit%20Hole!5e1!3m2!1sen!2sus!4v1758944642724!5m2!1sen!2sus"
         width="100%"
         height="100%"

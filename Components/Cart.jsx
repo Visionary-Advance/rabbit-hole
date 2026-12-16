@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import Button from './Button';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import EditCartModal from './EditCartModal';
 import { useTranslation } from '@/app/i18n/client';
 
 export default function Cart({ isOpen, onClose, cartItems, setCartItems }) {
   const { t } = useTranslation();
+  const router = useRouter();
   const [editingItem, setEditingItem] = useState(null);
   const [menuItems, setMenuItems] = useState([]);
 
@@ -78,12 +79,14 @@ export default function Cart({ isOpen, onClose, cartItems, setCartItems }) {
       {isOpen && (
         <div
           id="cart-overlay"
+          aria-hidden="true"
           className="md:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
           onClick={onClose}
         />
       )}
 
-      <div
+      <aside
+        aria-label="Your cart"
         className={`fixed top-0 right-0 h-full w-full md:w-96 bg-[#88AD89] text-white z-50 transition-transform duration-300 ${
           isOpen ? 'translate-x-0' : 'translate-x-full'
         } flex flex-col`}
@@ -91,7 +94,9 @@ export default function Cart({ isOpen, onClose, cartItems, setCartItems }) {
         <div className="flex justify-between items-center p-4 border-b border-[#A8D5BA]">
           <h2 className="text-2xl font-semibold">{t('cart.title')}</h2>
           <button
+            type="button"
             onClick={onClose}
+            aria-label="Close cart"
             className="text-3xl font-bold hover:text-[#A8D5BA]"
           >
             X
@@ -213,25 +218,19 @@ export default function Cart({ isOpen, onClose, cartItems, setCartItems }) {
             <h3 className="text-xl font-semibold">{t('cart.subtotal')}:</h3>
             <p className="text-xl font-semibold">${calculateSubtotal()}</p>
           </div>
-          <Link
-            href="/checkout"
-            onClick={e => {
-              if (cartItems.length === 0) {
-                e.preventDefault();
-              } else {
-                onClose();
-              }
+          <Button
+            width="w-full"
+            text={t('cart.checkout')}
+            color="bg-white text-black"
+            disabled={cartItems.length === 0}
+            onClick={() => {
+              if (cartItems.length === 0) return;
+              onClose();
+              router.push('/checkout');
             }}
-          >
-            <Button
-              width="w-full"
-              text={t('cart.checkout')}
-              color="bg-white text-black"
-              disabled={cartItems.length === 0}
-            />
-          </Link>
+          />
         </div>
-      </div>
+      </aside>
     </>
   );
 }

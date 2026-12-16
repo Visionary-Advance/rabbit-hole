@@ -28,6 +28,12 @@ export default function sitemap() {
         },
       },
     },
+    ...['privacy', 'terms', 'refund-policy'].map((page) => ({
+      url: `${baseUrl}/${page}`,
+      lastModified: new Date('2026-12-16'),
+      changeFrequency: 'yearly',
+      priority: 0.3,
+    })),
     {
       url: `${baseUrl}/checkout`,
       lastModified: new Date(),

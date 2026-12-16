@@ -1,12 +1,24 @@
 'use client'
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 
 export default function SpecialsPopup({ onTakeMeThere }) {
   const [isVisible, setIsVisible] = useState(false);
   const [isAnimating, setIsAnimating] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
+  const closeButtonRef = useRef(null);
+
+  // Move focus into the popup when it opens, and close it with Escape
+  useEffect(() => {
+    if (!isVisible) return;
+    closeButtonRef.current?.focus();
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setIsVisible(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isVisible]);
 
   useEffect(() => {
     // Preload the image immediately on mount
@@ -47,6 +59,7 @@ export default function SpecialsPopup({ onTakeMeThere }) {
     <>
       {/* Backdrop */}
       <div
+        aria-hidden="true"
         className={`fixed inset-0 bg-black/70 backdrop-blur-sm z-50 transition-opacity duration-500 ${
           isAnimating ? 'opacity-100' : 'opacity-0'
         }`}
@@ -56,13 +69,16 @@ export default function SpecialsPopup({ onTakeMeThere }) {
       {/* Popup Container */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4 pointer-events-none">
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="specials-popup-title"
           className={`relative bg-black border-2 border-primary-green rounded-3xl shadow-2xl max-w-4xl w-full pointer-events-auto transform transition-all duration-500 ease-out ${
             isAnimating ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
-          onClick={(e) => e.stopPropagation()}
         >
           {/* Close Button */}
           <button
+            ref={closeButtonRef}
             onClick={handleClose}
             className="absolute -top-3 -right-3 bg-primary-green text-black-900 rounded-full w-10 h-10 flex items-center justify-center hover:bg-opacity-90 transition-colors shadow-lg z-10"
             aria-label="Close popup"
@@ -80,7 +96,7 @@ export default function SpecialsPopup({ onTakeMeThere }) {
               <div className="flex flex-col justify-center">
                 {/* Header Text */}
                 <div className="text-center lg:text-left mb-6">
-                  <h2 className="font-quicksand font-bold text-2xl md:text-3xl lg:text-4xl text-white mb-2">
+                  <h2 id="specials-popup-title" className="font-quicksand font-bold text-2xl md:text-3xl lg:text-4xl text-white mb-2">
                     Check Out Our February Specials!
                   </h2>
                   <p className="text-black-500 text-sm md:text-base lg:text-lg">

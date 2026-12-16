@@ -299,10 +299,11 @@ export default function EditCartModal({
 
           {/* Special Instructions */}
           <div className="mb-4">
-            <label className="block font-medium mb-2">
+            <label htmlFor="special-instructions" className="block font-medium mb-2">
               Special Instructions:
             </label>
             <textarea
+              id="special-instructions"
               className="w-full p-3 border border-gray-200 rounded-lg focus:ring-2 focus:ring-primary-green focus:border-transparent"
               rows={3}
               placeholder="Anything we should know?"

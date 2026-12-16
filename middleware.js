@@ -10,6 +10,9 @@ export function middleware(request) {
     pathname.startsWith('/_next') ||
     pathname.startsWith('/api') ||
     pathname.startsWith('/checkout') ||
+    pathname.startsWith('/privacy') ||
+    pathname.startsWith('/terms') ||
+    pathname.startsWith('/refund-policy') ||
     pathname.includes('.') // Files with extensions (images, favicon, etc.)
   ) {
     return NextResponse.next();
