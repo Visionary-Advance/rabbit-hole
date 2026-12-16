@@ -4,11 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTranslation } from '@/app/i18n/client';
 
-export default function ContactForm({
-  fromEmail = "noreply@mail.visionaryadvance.com",
-  toEmails = ["flowercorn@gmail.com"],
-  subject = "New Contact Form Submission"
-}) {
+export default function ContactForm() {
   const { t } = useTranslation();
   const [formData, setFormData] = useState({
     firstName: "",
@@ -29,28 +25,13 @@ export default function ContactForm({
     e.preventDefault();
     setIsSubmitting(true);
 
+    // The server fills in the sender, recipient and email body.
     const payload = {
-      from: fromEmail,
-      to: toEmails,
-      reply_to: formData.email,
-      subject: `${subject} from ${formData.firstName} ${formData.lastName}`,
-      html: `
-        <div style="font-family: Arial, sans-serif; padding: 20px;">
-          <h2 style="color: #059669;">New Contact Submission</h2>
-          <p><strong>Name:</strong> ${formData.firstName} ${formData.lastName}</p>
-          <p><strong>Email:</strong> ${formData.email}</p>
-          <p><strong>Phone:</strong> ${formData.phone}</p>
-          <p><strong>Message:</strong><br>${formData.message}</p>
-        </div>
-      `,
-      text: `
-        New Contact Submission
-        
-        Name: ${formData.firstName} ${formData.lastName}
-        Email: ${formData.email}
-        Phone: ${formData.phone}
-        Message: ${formData.message}
-      `
+      firstName: formData.firstName,
+      lastName: formData.lastName,
+      email: formData.email,
+      phone: formData.phone,
+      message: formData.message,
     };
 
     try {
